@@ -1,0 +1,30 @@
+$ hdfs dfs -ls -R /user/vvsiscold/int312-clickstream/runs/20261225T125010Z
+2026-12-25 18:21:27,534 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+drwxr-xr-x   - vvsiscold supergroup          0 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/_pipeline
+-rw-r--r--   1 vvsiscold supergroup      20206 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/_pipeline/job_summary.tsv
+drwxr-xr-x   - vvsiscold supergroup          0 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job1_sessions
+-rw-r--r--   1 vvsiscold supergroup          0 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job1_sessions/_SUCCESS
+-rw-r--r--   1 vvsiscold supergroup   61766221 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job1_sessions/part-r-00000
+-rw-r--r--   1 vvsiscold supergroup   61984569 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job1_sessions/part-r-00001
+drwxr-xr-x   - vvsiscold supergroup          0 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job2_metrics
+-rw-r--r--   1 vvsiscold supergroup          0 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job2_metrics/_SUCCESS
+-rw-r--r--   1 vvsiscold supergroup       8815 2026-12-25 18:20 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job2_metrics/part-r-00000
+drwxr-xr-x   - vvsiscold supergroup          0 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job3_basket_pairs
+-rw-r--r--   1 vvsiscold supergroup          0 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job3_basket_pairs/_SUCCESS
+-rw-r--r--   1 vvsiscold supergroup      80180 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job3_basket_pairs/part-r-00000
+-rw-r--r--   1 vvsiscold supergroup      87167 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job3_basket_pairs/part-r-00001
+drwxr-xr-x   - vvsiscold supergroup          0 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job4_pair_counts
+-rw-r--r--   1 vvsiscold supergroup          0 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job4_pair_counts/_SUCCESS
+-rw-r--r--   1 vvsiscold supergroup      74163 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job4_pair_counts/part-r-00000
+-rw-r--r--   1 vvsiscold supergroup      76453 2026-12-25 18:21 /user/vvsiscold/int312-clickstream/runs/20261225T125010Z/job4_pair_counts/part-r-00001
+
+$ yarn application -list -appStates FINISHED
+                Application-Id	    Application-Name	    Application-Type	      User	     Queue	             State	       Final-State	       Progress	                       Tracking-URL
+application_1798196380245_0015	INT312 Job1 sessionization	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0015
+application_1798196380245_0018	INT312 Job4 pair frequency	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0018
+application_1798196380245_0016	INT312 Job2 daily metrics	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0016
+application_1798196380245_0017	INT312 Job3 basket pairs	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0017
+application_1798196380245_0003	INT312 Job1 sessionization	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0003
+application_1798196380245_0006	INT312 Job4 pair frequency	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0006
+application_1798196380245_0004	INT312 Job2 daily metrics	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0004
+application_1798196380245_0005	INT312 Job3 basket pairs	           MAPREDUCE	 vvsiscold	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1798196380245_0005
