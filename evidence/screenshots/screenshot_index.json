@@ -1,0 +1,94 @@
+{
+  "run_id": "20261225T110920Z",
+  "note": "Real headless-Chrome captures of live local services",
+  "shots": [
+    {
+      "file": "01_namenode_overview.png",
+      "url": "http://localhost:9870/dfshealth.html#tab-overview"
+    },
+    {
+      "file": "02_yarn_nodes.png",
+      "url": "http://localhost:8088/cluster/nodes"
+    },
+    {
+      "file": "03_hdfs_input_folder.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/input"
+    },
+    {
+      "file": "04_hdfs_input_blocks.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/input"
+    },
+    {
+      "file": "05_yarn_applications.png",
+      "url": "http://localhost:8088/cluster/apps"
+    },
+    {
+      "file": "06_yarn_app_job1.png",
+      "url": "http://localhost:8088/cluster/app/application_1798196380245_0003"
+    },
+    {
+      "file": "07_jobhistory_job1.png",
+      "url": "http://localhost:19888/jobhistory/job/job_1798196380245_0003"
+    },
+    {
+      "file": "09_jobhistory_job4.png",
+      "url": "http://localhost:19888/jobhistory/job/job_1798196380245_0006"
+    },
+    {
+      "file": "08_counters_job1.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0003"
+    },
+    {
+      "file": "08b_counters_job1_custom.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0003"
+    },
+    {
+      "file": "10_counters_job3.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0005"
+    },
+    {
+      "file": "10b_counters_job3_custom.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0005"
+    },
+    {
+      "file": "11_hdfs_run_outputs.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z"
+    },
+    {
+      "file": "12_hdfs_job4_parts.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job4_pair_counts"
+    },
+    {
+      "file": "13_hdfs_job2_metrics_rows.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job2_metrics"
+    },
+    {
+      "file": "14_hdfs_job4_pairs_rows.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job4_pair_counts"
+    },
+    {
+      "file": "15_dashboard_overview.png",
+      "url": "http://127.0.0.1:8512/"
+    },
+    {
+      "file": "16_dashboard_trends_affinity.png",
+      "url": "http://127.0.0.1:8512/"
+    },
+    {
+      "file": "17_dashboard_full.png",
+      "url": "http://127.0.0.1:8512/"
+    },
+    {
+      "file": "dashboard_after/after_full.png",
+      "url": "http://127.0.0.1:8512/"
+    },
+    {
+      "file": "18_dashboard_details.png",
+      "url": "http://127.0.0.1:8512/"
+    },
+    {
+      "file": "dashboard_after/after_full_expanded.png",
+      "url": "http://127.0.0.1:8512/"
+    }
+  ]
+}
