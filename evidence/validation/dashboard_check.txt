@@ -1,0 +1,37 @@
+Dashboard check (streamlit.testing AppTest)
+PASS Full range: app runs without exceptions
+PASS Full range: 5 KPI cards = values from 139 daily rows  [2,756,101, 1,761,675, 0.81%, 0.59%, 72.53%]
+PASS Full range: funnel bars = view / ordered view→cart / ordered view→cart→buy sessions
+PASS Full range: funnel labels show the stage percentages
+PASS Full range: doughnut = converted / unconverted carted item-sessions
+PASS Full range: daily trend = 139 session-start dates with Hadoop event counts
+PASS Full range: pair chart = top 10 rows of product_affinity.csv
+PASS Full range: daily-activity caption flags both partial edge days with log start/end times
+PASS Full-range KPIs agree with summary.csv
+PASS Sidebar shows the run id and 4 SUCCEEDED jobs
+PASS All 4 detail expanders exist and are collapsed by default  [['How the pipeline works', 'Metric definitions', 'Dataset information', 'Hadoop execution details']]
+PASS June 2015: app runs without exceptions
+PASS June 2015: 5 KPI cards = values from 30 daily rows  [610,367, 376,108, 0.85%, 0.63%, 71.34%]
+PASS June 2015: funnel bars = view / ordered view→cart / ordered view→cart→buy sessions
+PASS June 2015: funnel labels show the stage percentages
+PASS June 2015: doughnut = converted / unconverted carted item-sessions
+PASS June 2015: daily trend = 30 session-start dates with Hadoop event counts
+PASS June 2015: pair chart = top 10 rows of product_affinity.csv
+PASS June 2015: no partial-day note (range has no edge date)
+PASS 1-18 Sep 2015: only the last date is flagged as partial
+PASS Single day 2015-07-26: app runs without exceptions
+PASS Single day 2015-07-26: 5 KPI cards = values from 1 daily rows  [32,667, 18,980, 0.41%, 0.30%, 74.58%]
+PASS Single day 2015-07-26: funnel bars = view / ordered view→cart / ordered view→cart→buy sessions
+PASS Single day 2015-07-26: funnel labels show the stage percentages
+PASS Single day 2015-07-26: doughnut = converted / unconverted carted item-sessions
+PASS Single day 2015-07-26: daily trend = 1 session-start dates with Hadoop event counts
+PASS Single day 2015-07-26: pair chart = top 10 rows of product_affinity.csv
+PASS Top-N slider = 1: chart shows the first 1 exported pairs
+PASS Top-N slider = 25: chart shows the first 25 exported pairs
+PASS Slider maximum is limited to the exported pairs (30 or fewer)
+PASS Missing outputs: one error, no KPI cards, no charts  [Hadoop result files could not be loaded (missing or empty in /var/folders/0z/jzs53fl134g2_s07rg0qcz940000gn/T/tmptjya20t9: summary]
+PASS Malformed daily_metrics.csv: error, no numbers
+PASS Zero denominators: ordered conversion and abandonment show N/A, no crash  [N/A, N/A]
+PASS Zero denominators: doughnut replaced by an N/A note; funnel labels show N/A
+
+34/34 passed
