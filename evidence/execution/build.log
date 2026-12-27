@@ -1,0 +1,70 @@
+
+$ javac --release 17 -Xlint:unchecked -cp /Users/vvsiscold/Downloads/syllabus/big_data_vvs/conf:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/common/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/common/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/mapreduce/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/mapreduce/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn/\* -d build/classes src/main/java/clickstream/EventParser.java src/main/java/clickstream/MetricsAggregationJob.java src/main/java/clickstream/PairFrequencyJob.java src/main/java/clickstream/PipelineDriver.java src/main/java/clickstream/SessionizationJob.java src/main/java/clickstream/TransactionPairJob.java
+
+$ jar --create --file /Users/vvsiscold/Downloads/syllabus/big_data_vvs/build/clickstream-pipeline.jar -C build/classes .
+
+$ javac --release 17 -cp /Users/vvsiscold/Downloads/syllabus/big_data_vvs/conf:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/common/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/common/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/mapreduce/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/mapreduce/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn/\*:build/classes -d build/test-classes src/test/java/clickstream/LogicSelfTest.java
+
+$ java -cp build/classes:build/test-classes:/Users/vvsiscold/Downloads/syllabus/big_data_vvs/conf:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/common/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/common/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/hdfs/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/mapreduce/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/mapreduce/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn/lib/\*:/opt/homebrew/Cellar/hadoop/3.5.0/libexec/share/hadoop/yarn/\* clickstream.LogicSelfTest
+  PASS  header skipped only at offset 0
+  PASS  header text elsewhere is a bad row
+  PASS  trailing empty transaction id kept
+  PASS  transaction id read
+  PASS  transaction without id is still a valid event
+  PASS  blank row
+  PASS  4 fields rejected
+  PASS  bad timestamp
+  PASS  unknown event
+  PASS  bad item id
+  PASS  exactly 30 min = same session
+  PASS  30 min + 1 ms = new session
+  PASS  expected exactly one session
+  PASS  ordered view->cart->purchase (unsorted input)
+  PASS  expected exactly one session
+  PASS  cart item 7, bought item 8 = unconverted, no funnel purchase
+  PASS  expected exactly one session
+  PASS  view and cart at same ms: order not inferred
+  PASS  expected exactly one session
+  PASS  cart and purchase at same ms: not converted
+  PASS  expected exactly one session
+  PASS  direct purchase counts as purchase but not funnel
+  PASS  expected exactly one session
+  PASS  repeat cart of one item counts once per session
+  PASS  expected exactly one session
+  PASS  cart, view, cart again, purchase = ordered
+  PASS  purchase in a later session does not convert the earlier cart
+  PASS  expected exactly one session
+  PASS  session crossing midnight keeps its start date
+  PASS  k=3 distinct items -> 3 pairs, duplicates ignored
+  PASS  pairs canonical a<b and sorted
+  PASS  one-item basket -> no pairs
+  PASS  k=31 -> 31*30/2 = 465 pairs
+LogicSelfTest: all checks passed
+
+-rw-r--r--  1 vvsiscold  staff  31798 Dec 25 18:26 /Users/vvsiscold/Downloads/syllabus/big_data_vvs/build/clickstream-pipeline.jar
+META-INF/
+META-INF/MANIFEST.MF
+clickstream/
+clickstream/EventParser$Parsed.class
+clickstream/EventParser$Quality.class
+clickstream/EventParser.class
+clickstream/MetricsAggregationJob$MetricCounters.class
+clickstream/MetricsAggregationJob$SessionMetricsMapper.class
+clickstream/MetricsAggregationJob$SumCombiner.class
+clickstream/MetricsAggregationJob$SumReducer.class
+clickstream/MetricsAggregationJob.class
+clickstream/PairFrequencyJob$PairCountReducer.class
+clickstream/PairFrequencyJob$PairCounters.class
+clickstream/PairFrequencyJob$PairMapper.class
+clickstream/PairFrequencyJob.class
+clickstream/PipelineDriver.class
+clickstream/SessionizationJob$EventMapper.class
+clickstream/SessionizationJob$ItemState.class
+clickstream/SessionizationJob$SessionCounters.class
+clickstream/SessionizationJob$SessionReducer.class
+clickstream/SessionizationJob$SessionSummary.class
+clickstream/SessionizationJob.class
+clickstream/TransactionPairJob$BasketCounters.class
+clickstream/TransactionPairJob$BasketMapper.class
+clickstream/TransactionPairJob$PairReducer.class
+clickstream/TransactionPairJob.class
