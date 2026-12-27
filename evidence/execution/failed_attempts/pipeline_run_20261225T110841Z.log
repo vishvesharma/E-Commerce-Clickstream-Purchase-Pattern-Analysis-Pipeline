@@ -1,0 +1,3 @@
+
+$ hadoop jar /Users/vvsiscold/Downloads/syllabus/big_data_vvs/build/clickstream-pipeline.jar clickstream.PipelineDriver /user/vvsiscold/int312-clickstream/input/events.csv /user/vvsiscold/int312-clickstream/runs/20261225T110841Z
+ERROR: mapreduce.framework.name is 'local', not 'yarn'. Set HADOOP_CONF_DIR to this project's conf/ directory (scripts/env.sh does this).
