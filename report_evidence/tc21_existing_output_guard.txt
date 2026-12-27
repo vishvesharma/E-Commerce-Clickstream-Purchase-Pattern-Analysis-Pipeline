@@ -1,0 +1,13 @@
+# TC21: existing output folder guard, executed 2026-12-27 14:12:28 IST
+# The driver must refuse before submitting any job and must not delete or write anything.
+$ hadoop jar build/clickstream-pipeline.jar clickstream.PipelineDriver /user/vvsiscold/int312-clickstream/input/events.csv /user/vvsiscold/int312-clickstream/runs/20261225T110920Z
+ERROR: run directory already exists: /user/vvsiscold/int312-clickstream/runs/20261225T110920Z (choose a new one; nothing deleted)
+exit code: 4
+
+$ hdfs dfs -ls -R /user/vvsiscold/int312-clickstream/runs/20261225T110920Z | wc -l
+      17
+
+The 17 entries (names and sizes) are identical to the listing saved after the run on 25 Dec 2026
+(evidence/execution/pipeline_outputs_20261225T110920Z.txt), so nothing was deleted or written.
+No YARN application was submitted: the newest applications at 14:12 IST were _0039-_0042 ('hdfs-dedup ...',
+started 12:54-12:55 IST), which belong to other work on the shared cluster.

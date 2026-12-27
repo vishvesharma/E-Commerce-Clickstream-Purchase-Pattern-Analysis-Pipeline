@@ -1,0 +1,265 @@
+{
+  "run_id": "20261225T110920Z",
+  "note": "Genuine headless-Chrome captures of live local services. Crops are taken from the same live pages; no pixel or number was edited.",
+  "images": [
+    {
+      "file": "originals/E01_namenode_overview.png",
+      "url": "http://localhost:9870/dfshealth.html#tab-overview",
+      "proves": "HDFS NameNode active on localhost:9000; Hadoop 3.5.0; 1 live DataNode",
+      "captured_local": "2026-12-27 01:44:27",
+      "captured_utc": "2026-12-26T20:14:27Z"
+    },
+    {
+      "file": "crops/C01_namenode_version.png",
+      "url": "http://localhost:9870/dfshealth.html#tab-overview",
+      "proves": "NameNode overview table: Hadoop version 3.5.0, started time, cluster and block pool IDs",
+      "captured_local": "2026-12-27 01:44:27",
+      "captured_utc": "2026-12-26T20:14:27Z"
+    },
+    {
+      "file": "originals/E02_namenode_jvm_runtime.png",
+      "url": "http://localhost:9870/jmx?qry=java.lang:type=Runtime",
+      "proves": "The NameNode JVM is OpenJDK 17 (VmVersion 17.0.20.1), read from the live JMX",
+      "captured_local": "2026-12-27 01:44:33",
+      "captured_utc": "2026-12-26T20:14:33Z"
+    },
+    {
+      "file": "originals/E03_yarn_nodes.png",
+      "url": "http://localhost:8088/cluster/nodes",
+      "proves": "YARN ResourceManager lists one NodeManager in RUNNING state (4 GB, 8 vcores)",
+      "captured_local": "2026-12-27 01:44:35",
+      "captured_utc": "2026-12-26T20:14:35Z"
+    },
+    {
+      "file": "originals/E04_hdfs_input_folder.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/input",
+      "proves": "HDFS directory /user/vvsiscold/int312-clickstream/input holds events.csv (89.9 MB, replication 1, 32 MB blocks)",
+      "captured_local": "2026-12-27 01:44:37",
+      "captured_utc": "2026-12-26T20:14:37Z"
+    },
+    {
+      "file": "crops/C02_hdfs_input.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/input",
+      "proves": "HDFS input folder listing: events.csv, 89.9 MB, block size 32 MB",
+      "captured_local": "2026-12-27 01:44:38",
+      "captured_utc": "2026-12-26T20:14:38Z"
+    },
+    {
+      "file": "originals/E05_hdfs_input_block_info.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/input",
+      "proves": "Block 0 of events.csv: its block ID and the DataNode (localhost) that stores it",
+      "captured_local": "2026-12-27 01:44:39",
+      "captured_utc": "2026-12-26T20:14:39Z"
+    },
+    {
+      "file": "originals/E06_yarn_applications.png",
+      "url": "http://localhost:8088/cluster/apps",
+      "proves": "YARN ResourceManager: the eight INT312 MapReduce applications FINISHED / SUCCEEDED",
+      "captured_local": "2026-12-27 01:44:43",
+      "captured_utc": "2026-12-26T20:14:43Z"
+    },
+    {
+      "file": "crops/C03_yarn_applications.png",
+      "url": "http://localhost:8088/cluster/apps",
+      "proves": "Primary run _0003-_0006 and reproducibility run _0015-_0018: State FINISHED, FinalStatus SUCCEEDED",
+      "captured_local": "2026-12-27 01:44:43",
+      "captured_utc": "2026-12-26T20:14:43Z"
+    },
+    {
+      "file": "originals/E07_yarn_app_job1.png",
+      "url": "http://localhost:8088/cluster/app/application_1798196380245_0003",
+      "proves": "YARN application page of Job 1 (sessionization) with final status SUCCEEDED",
+      "captured_local": "2026-12-27 01:44:45",
+      "captured_utc": "2026-12-26T20:14:45Z"
+    },
+    {
+      "file": "originals/E08_jobhistory_job1.png",
+      "url": "http://localhost:19888/jobhistory/job/job_1798196380245_0003",
+      "proves": "JobHistory: Job 1 SUCCEEDED; 3 map tasks and 2 reduce tasks, all successful",
+      "captured_local": "2026-12-27 01:44:47",
+      "captured_utc": "2026-12-26T20:14:47Z"
+    },
+    {
+      "file": "crops/C04_jobhistory_job1.png",
+      "url": "http://localhost:19888/jobhistory/job/job_1798196380245_0003",
+      "proves": "Job 1 overview: State SUCCEEDED, Uberized false, maps 3/3 and reduces 2/2 completed",
+      "captured_local": "2026-12-27 01:44:47",
+      "captured_utc": "2026-12-26T20:14:47Z"
+    },
+    {
+      "file": "originals/E09_counters_job1.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0003",
+      "proves": "All Hadoop counters of Job 1, including the project's own Quality and Session counters",
+      "captured_local": "2026-12-27 01:44:49",
+      "captured_utc": "2026-12-26T20:14:49Z"
+    },
+    {
+      "file": "crops/C05_counters_job1.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0003",
+      "proves": "Job 1 custom counters: VALID_EVENTS 2,756,101; VISITORS 1,407,580; SESSIONS 1,761,675",
+      "captured_local": "2026-12-27 01:44:49",
+      "captured_utc": "2026-12-26T20:14:49Z"
+    },
+    {
+      "file": "originals/E10_counters_job3.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0005",
+      "proves": "Job 3 counters: BASKETS 17,672, MULTI_ITEM_BASKETS 2,643, PAIRS_EMITTED 10,757",
+      "captured_local": "2026-12-27 01:44:52",
+      "captured_utc": "2026-12-26T20:14:52Z"
+    },
+    {
+      "file": "crops/C06_counters_job3.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0005",
+      "proves": "Job 3 basket counters",
+      "captured_local": "2026-12-27 01:44:52",
+      "captured_utc": "2026-12-26T20:14:52Z"
+    },
+    {
+      "file": "originals/E11_hdfs_run_outputs.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z",
+      "proves": "HDFS run directory /user/vvsiscold/int312-clickstream/runs/20261225T110920Z with the four job output folders",
+      "captured_local": "2026-12-27 01:44:54",
+      "captured_utc": "2026-12-26T20:14:54Z"
+    },
+    {
+      "file": "crops/C07_hdfs_outputs.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z",
+      "proves": "Output folders job1_sessions, job2_metrics, job3_basket_pairs, job4_pair_counts and _pipeline",
+      "captured_local": "2026-12-27 01:44:54",
+      "captured_utc": "2026-12-26T20:14:54Z"
+    },
+    {
+      "file": "originals/E12_hdfs_job2_rows.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job2_metrics",
+      "proves": "First lines of job2_metrics/part-r-00000 read from HDFS in the NameNode file browser",
+      "captured_local": "2026-12-27 01:44:57",
+      "captured_utc": "2026-12-26T20:14:57Z"
+    },
+    {
+      "file": "crops/C08_job2_metrics_rows.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job2_metrics",
+      "proves": "Real reducer output lines of job2_metrics (part-r-00000)",
+      "captured_local": "2026-12-27 01:44:57",
+      "captured_utc": "2026-12-26T20:14:57Z"
+    },
+    {
+      "file": "originals/E13_hdfs_job4_rows.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job4_pair_counts",
+      "proves": "First lines of job4_pair_counts/part-r-00000 read from HDFS in the NameNode file browser",
+      "captured_local": "2026-12-27 01:45:00",
+      "captured_utc": "2026-12-26T20:15:00Z"
+    },
+    {
+      "file": "crops/C09_job4_rows.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job4_pair_counts",
+      "proves": "Real reducer output lines of job4_pair_counts (part-r-00000)",
+      "captured_local": "2026-12-27 01:45:00",
+      "captured_utc": "2026-12-26T20:15:00Z"
+    },
+    {
+      "file": "originals/E14_jobhistory_jobs.png",
+      "url": "http://localhost:19888/jobhistory",
+      "proves": "JobHistory job list filtered to INT312: eight jobs, all SUCCEEDED",
+      "captured_local": "2026-12-27 01:45:03",
+      "captured_utc": "2026-12-26T20:15:03Z"
+    },
+    {
+      "file": "crops/C15_jobhistory_jobs.png",
+      "url": "http://localhost:19888/jobhistory",
+      "proves": "JobHistory: job IDs, names, State SUCCEEDED, maps and reduces completed, elapsed time (both runs)",
+      "captured_local": "2026-12-27 01:45:03",
+      "captured_utc": "2026-12-26T20:15:03Z"
+    },
+    {
+      "file": "crops/C16_hdfs_input_cols.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/input",
+      "proves": "/user/vvsiscold/int312-clickstream/input: events.csv, 89.87 MB, replication 1, 32 MB block size",
+      "captured_local": "2026-12-27 01:45:05",
+      "captured_utc": "2026-12-26T20:15:05Z"
+    },
+    {
+      "file": "crops/C17_hdfs_outputs_cols.png",
+      "url": "http://localhost:9870/explorer.html#/user/vvsiscold/int312-clickstream/runs/20261225T110920Z",
+      "proves": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z: _pipeline and the four job output folders",
+      "captured_local": "2026-12-27 01:45:07",
+      "captured_utc": "2026-12-26T20:15:07Z"
+    },
+    {
+      "file": "crops/C19_jobhistory_primary.png",
+      "url": "http://localhost:19888/jobhistory",
+      "proves": "Primary run in JobHistory: finished 25 Dec 2026 16:39-16:40 IST, State SUCCEEDED, all maps and reduces completed",
+      "captured_local": "2026-12-27 01:45:10",
+      "captured_utc": "2026-12-26T20:15:10Z"
+    },
+    {
+      "file": "crops/C18_counters_job1_cols.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0003",
+      "proves": "Job 1 project counters (Name, Map, Reduce, Total): VALID_EVENTS 2,756,101; SESSIONS 1,761,675; VISITORS 1,407,580",
+      "captured_local": "2026-12-27 01:45:12",
+      "captured_utc": "2026-12-26T20:15:12Z"
+    },
+    {
+      "file": "crops/C20_counters_job1_sessions.png",
+      "url": "http://localhost:19888/jobhistory/jobcounters/job_1798196380245_0003",
+      "proves": "Job 1 SessionCounters: SESSION_EVENTS 2,756,101; SESSIONS 1,761,675; SESSIONS_SPLIT_BY_GAP 354,095; TIED_TIMESTAMP_EVENTS 3,086; VISITORS 1,407,580",
+      "captured_local": "2026-12-27 01:45:13",
+      "captured_utc": "2026-12-26T20:15:13Z"
+    },
+    {
+      "file": "originals/D01_dashboard_full.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Live Streamlit dashboard, default view (all session-start dates, top 10 pairs)",
+      "captured_local": "2026-12-27 01:45:23",
+      "captured_utc": "2026-12-26T20:15:23Z"
+    },
+    {
+      "file": "crops/C10_dash_kpis.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Dashboard KPI cards (full date range)",
+      "captured_local": "2026-12-27 01:45:24",
+      "captured_utc": "2026-12-26T20:15:24Z"
+    },
+    {
+      "file": "crops/C11_dash_journey.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Dashboard purchase-journey chart: ordered same-item funnel",
+      "captured_local": "2026-12-27 01:45:24",
+      "captured_utc": "2026-12-26T20:15:24Z"
+    },
+    {
+      "file": "crops/C12_dash_cart.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Dashboard cart-outcome doughnut: 72.53 % of carted item-sessions not bought in the session",
+      "captured_local": "2026-12-27 01:45:24",
+      "captured_utc": "2026-12-26T20:15:24Z"
+    },
+    {
+      "file": "crops/C13_dash_trend.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Dashboard daily activity by session-start date, with the partial-day note",
+      "captured_local": "2026-12-27 01:45:24",
+      "captured_utc": "2026-12-26T20:15:24Z"
+    },
+    {
+      "file": "crops/C14_dash_pairs.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Dashboard top 10 co-purchased item pairs (Job 4 output)",
+      "captured_local": "2026-12-27 01:45:24",
+      "captured_utc": "2026-12-26T20:15:24Z"
+    },
+    {
+      "file": "originals/D02_dashboard_trend_hover.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Hover tooltip on the live daily-activity chart: Session start  Tue 21 Jul 2015  Product views  22,672  Cart additions  667  Transactions  222",
+      "captured_local": "2026-12-27 01:45:33",
+      "captured_utc": "2026-12-26T20:15:33Z"
+    },
+    {
+      "file": "originals/D03_dashboard_details_open.png",
+      "url": "http://127.0.0.1:8512/",
+      "proves": "Dashboard with the four detail panels opened (pipeline, metrics, dataset, YARN IDs)",
+      "captured_local": "2026-12-27 01:45:40",
+      "captured_utc": "2026-12-26T20:15:40Z"
+    }
+  ]
+}

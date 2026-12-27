@@ -1,0 +1,22 @@
+metric,value,numerator,denominator,description
+valid_event_rows,2756101,,,Valid input event rows analysed (Job 1 counter VALID_EVENTS)
+sessions,1761675,,,Derived sessions (30-minute inactivity rule)
+view_events,2664312,,,View event rows
+cart_events,69332,,,Add-to-cart event rows
+transaction_events,22457,,,"Transaction event rows (purchased item lines, not orders)"
+sessions_with_view,1755781,,,Sessions with at least one view
+sessions_with_cart,43924,,,Sessions with at least one add-to-cart
+sessions_with_purchase,14297,,,Sessions with at least one transaction event
+ordered_view_cart_sessions,34042,,,Sessions where some item was viewed and later added to cart
+ordered_view_cart_purchase_sessions,10399,,,"Sessions where some item was viewed, later carted, later bought"
+carted_item_sessions,63750,,,"Distinct items added to cart, counted once per session"
+converted_carted_item_sessions,17515,,,Carted item-sessions whose item was bought later in the same session
+unconverted_carted_item_sessions,46235,,,Carted item-sessions with no later same-item purchase in the session
+valid_baskets,17672,,,"Distinct (visitor, transaction id) purchase baskets (Job 3 counter BASKETS)"
+multi_item_baskets,2643,,,Baskets with two or more distinct items (Job 3 counter MULTI_ITEM_BASKETS)
+distinct_item_pairs,9688,,,Distinct co-purchased item pairs (Job 4 output rows)
+ordered_view_to_cart_rate_pct,1.9389,ordered_view_cart_sessions,sessions_with_view,Sessions with a view followed later by an add-to-cart of the same item / sessions with any view x 100
+ordered_cart_to_purchase_rate_pct,30.5476,ordered_view_cart_purchase_sessions,ordered_view_cart_sessions,Sessions with view < cart < purchase of the same item / ordered view->cart sessions x 100
+ordered_view_to_purchase_rate_pct,0.5923,ordered_view_cart_purchase_sessions,sessions_with_view,Sessions with view < cart < purchase of the same item / sessions with any view x 100
+purchasing_session_rate_pct,0.8116,sessions_with_purchase,sessions,Sessions with at least one transaction event / all sessions x 100 (not part of the ordered funnel)
+observed_cart_abandonment_rate_pct,72.5255,unconverted_carted_item_sessions,carted_item_sessions,Distinct carted items NOT bought later in the same session / all distinct carted item-sessions x 100

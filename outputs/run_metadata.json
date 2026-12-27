@@ -1,0 +1,434 @@
+{
+  "project": "INT312 E-Commerce Clickstream Purchase Pattern Analysis Pipeline",
+  "exported_at_utc": "2026-12-26T17:32:53Z",
+  "run_id": "20261225T110920Z",
+  "run_dir_hdfs": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z",
+  "execution_framework": "yarn",
+  "dataset": {
+    "name": "Retailrocket recommender system dataset (events.csv)",
+    "source_url": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+    "publisher": "Roman Zykov / retailrocket (Kaggle)",
+    "licence": "CC BY-NC-SA 4.0",
+    "scope": "full file (no sampling)",
+    "local_file_sha256": "3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7",
+    "hdfs_input": "hdfs://localhost:9000/user/vvsiscold/int312-clickstream/input/events.csv",
+    "hdfs_bytes": 94237913,
+    "hdfs_block_size": 33554432,
+    "hdfs_replication": 1,
+    "first_session_date_utc": "2015-05-03",
+    "last_session_date_utc": "2015-09-18",
+    "first_event_utc": "2015-05-03T03:00:04Z",
+    "last_event_utc": "2015-09-18T02:59:47Z"
+  },
+  "method": {
+    "session_gap_ms": 1800000,
+    "session_rule": "new session when the gap to the previous event is > 30 minutes (exactly 30 min stays)",
+    "date_rule": "session_start_date = UTC date of the first event of the session",
+    "ordering_rule": "strictly later timestamps only; equal timestamps never establish order",
+    "affinity_rule": "pairs of distinct items in the same (visitor, transaction id) basket, counted once per basket",
+    "pair_export": "all 9688 pairs exported, ranked by count desc then item_a, item_b asc"
+  },
+  "environment": {
+    "hadoop_version": "Hadoop 3.5.0",
+    "java_version": "java version \"26.0.2\" 2026-07-21",
+    "java_home": "",
+    "hadoop_conf_dir": ""
+  },
+  "jobs": [
+    {
+      "name": "job1_sessionization",
+      "job_id": "job_1798196380245_0003",
+      "application_id": "application_1798196380245_0003",
+      "state": "SUCCEEDED",
+      "tracking_url": "http://localhost:8088/proxy/application_1798196380245_0003/",
+      "elapsed_ms": 13052
+    },
+    {
+      "name": "job2_metrics",
+      "job_id": "job_1798196380245_0004",
+      "application_id": "application_1798196380245_0004",
+      "state": "SUCCEEDED",
+      "tracking_url": "http://localhost:8088/proxy/application_1798196380245_0004/",
+      "elapsed_ms": 9714
+    },
+    {
+      "name": "job3_basket_pairs",
+      "job_id": "job_1798196380245_0005",
+      "application_id": "application_1798196380245_0005",
+      "state": "SUCCEEDED",
+      "tracking_url": "http://localhost:8088/proxy/application_1798196380245_0005/",
+      "elapsed_ms": 8788
+    },
+    {
+      "name": "job4_pair_frequency",
+      "job_id": "job_1798196380245_0006",
+      "application_id": "application_1798196380245_0006",
+      "state": "SUCCEEDED",
+      "tracking_url": "http://localhost:8088/proxy/application_1798196380245_0006/",
+      "elapsed_ms": 7913
+    }
+  ],
+  "counters": {
+    "job1_sessionization": {
+      "org.apache.hadoop.mapreduce.FileSystemCounter": {
+        "FILE_BYTES_READ": 93160479,
+        "FILE_BYTES_WRITTEN": 187914994,
+        "FILE_READ_OPS": 0,
+        "FILE_LARGE_READ_OPS": 0,
+        "FILE_WRITE_OPS": 0,
+        "HDFS_BYTES_READ": 94246516,
+        "HDFS_BYTES_WRITTEN": 123750790,
+        "HDFS_READ_OPS": 19,
+        "HDFS_LARGE_READ_OPS": 0,
+        "HDFS_WRITE_OPS": 4,
+        "HDFS_BYTES_READ_EC": 0
+      },
+      "org.apache.hadoop.mapreduce.JobCounter": {
+        "TOTAL_LAUNCHED_MAPS": 3,
+        "TOTAL_LAUNCHED_REDUCES": 2,
+        "DATA_LOCAL_MAPS": 3,
+        "SLOTS_MILLIS_MAPS": 24252,
+        "SLOTS_MILLIS_REDUCES": 15064,
+        "MILLIS_MAPS": 12126,
+        "MILLIS_REDUCES": 7532,
+        "VCORES_MILLIS_MAPS": 12126,
+        "VCORES_MILLIS_REDUCES": 7532,
+        "MB_MILLIS_MAPS": 12417024,
+        "MB_MILLIS_REDUCES": 7712768
+      },
+      "org.apache.hadoop.mapreduce.TaskCounter": {
+        "MAP_INPUT_RECORDS": 2756102,
+        "MAP_OUTPUT_RECORDS": 2756101,
+        "MAP_OUTPUT_BYTES": 87648265,
+        "MAP_OUTPUT_MATERIALIZED_BYTES": 93160503,
+        "SPLIT_RAW_BYTES": 411,
+        "COMBINE_INPUT_RECORDS": 0,
+        "COMBINE_OUTPUT_RECORDS": 0,
+        "REDUCE_INPUT_GROUPS": 1407580,
+        "REDUCE_SHUFFLE_BYTES": 93160503,
+        "REDUCE_INPUT_RECORDS": 2756101,
+        "REDUCE_OUTPUT_RECORDS": 1761675,
+        "SPILLED_RECORDS": 5512202,
+        "SHUFFLED_MAPS": 6,
+        "FAILED_SHUFFLE": 0,
+        "MERGED_MAP_OUTPUTS": 6,
+        "GC_TIME_MILLIS": 284,
+        "CPU_MILLISECONDS": 0,
+        "PHYSICAL_MEMORY_BYTES": 0,
+        "VIRTUAL_MEMORY_BYTES": 0,
+        "COMMITTED_HEAP_BYTES": 1087373312
+      },
+      "Shuffle Errors": {
+        "BAD_ID": 0,
+        "CONNECTION": 0,
+        "IO_ERROR": 0,
+        "WRONG_LENGTH": 0,
+        "WRONG_MAP": 0,
+        "WRONG_REDUCE": 0
+      },
+      "clickstream.EventParser$Quality": {
+        "HEADER_ROWS": 1,
+        "INPUT_LINES": 2756102,
+        "VALID_ADDTOCART": 69332,
+        "VALID_EVENTS": 2756101,
+        "VALID_TRANSACTION": 22457,
+        "VALID_VIEW": 2664312
+      },
+      "clickstream.SessionizationJob$SessionCounters": {
+        "SESSIONS": 1761675,
+        "SESSIONS_SPLIT_BY_GAP": 354095,
+        "SESSION_EVENTS": 2756101,
+        "TIED_TIMESTAMP_EVENTS": 3086,
+        "VISITORS": 1407580
+      },
+      "org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter": {
+        "BYTES_READ": 94246105
+      },
+      "org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter": {
+        "BYTES_WRITTEN": 123750790
+      }
+    },
+    "job2_metrics": {
+      "org.apache.hadoop.mapreduce.FileSystemCounter": {
+        "FILE_BYTES_READ": 16960,
+        "FILE_BYTES_WRITTEN": 989866,
+        "FILE_READ_OPS": 0,
+        "FILE_LARGE_READ_OPS": 0,
+        "FILE_WRITE_OPS": 0,
+        "HDFS_BYTES_READ": 123751128,
+        "HDFS_BYTES_WRITTEN": 8815,
+        "HDFS_READ_OPS": 11,
+        "HDFS_LARGE_READ_OPS": 0,
+        "HDFS_WRITE_OPS": 2,
+        "HDFS_BYTES_READ_EC": 0
+      },
+      "org.apache.hadoop.mapreduce.JobCounter": {
+        "TOTAL_LAUNCHED_MAPS": 2,
+        "TOTAL_LAUNCHED_REDUCES": 1,
+        "DATA_LOCAL_MAPS": 2,
+        "SLOTS_MILLIS_MAPS": 14342,
+        "SLOTS_MILLIS_REDUCES": 3030,
+        "MILLIS_MAPS": 7171,
+        "MILLIS_REDUCES": 1515,
+        "VCORES_MILLIS_MAPS": 7171,
+        "VCORES_MILLIS_REDUCES": 1515,
+        "MB_MILLIS_MAPS": 7343104,
+        "MB_MILLIS_REDUCES": 1551360
+      },
+      "org.apache.hadoop.mapreduce.TaskCounter": {
+        "MAP_INPUT_RECORDS": 1761675,
+        "MAP_OUTPUT_RECORDS": 3523350,
+        "MAP_OUTPUT_BYTES": 111014807,
+        "MAP_OUTPUT_MATERIALIZED_BYTES": 16966,
+        "SPLIT_RAW_BYTES": 338,
+        "COMBINE_INPUT_RECORDS": 3523350,
+        "COMBINE_OUTPUT_RECORDS": 280,
+        "REDUCE_INPUT_GROUPS": 140,
+        "REDUCE_SHUFFLE_BYTES": 16966,
+        "REDUCE_INPUT_RECORDS": 280,
+        "REDUCE_OUTPUT_RECORDS": 140,
+        "SPILLED_RECORDS": 560,
+        "SHUFFLED_MAPS": 2,
+        "FAILED_SHUFFLE": 0,
+        "MERGED_MAP_OUTPUTS": 2,
+        "GC_TIME_MILLIS": 106,
+        "CPU_MILLISECONDS": 0,
+        "PHYSICAL_MEMORY_BYTES": 0,
+        "VIRTUAL_MEMORY_BYTES": 0,
+        "COMMITTED_HEAP_BYTES": 632291328
+      },
+      "Shuffle Errors": {
+        "BAD_ID": 0,
+        "CONNECTION": 0,
+        "IO_ERROR": 0,
+        "WRONG_LENGTH": 0,
+        "WRONG_MAP": 0,
+        "WRONG_REDUCE": 0
+      },
+      "clickstream.MetricsAggregationJob$MetricCounters": {
+        "OUTPUT_ROWS": 140,
+        "SESSION_RECORDS_READ": 1761675
+      },
+      "org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter": {
+        "BYTES_READ": 123750790
+      },
+      "org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter": {
+        "BYTES_WRITTEN": 8815
+      }
+    },
+    "job3_basket_pairs": {
+      "org.apache.hadoop.mapreduce.FileSystemCounter": {
+        "FILE_BYTES_READ": 507227,
+        "FILE_BYTES_WRITTEN": 2608540,
+        "FILE_READ_OPS": 0,
+        "FILE_LARGE_READ_OPS": 0,
+        "FILE_WRITE_OPS": 0,
+        "HDFS_BYTES_READ": 94246516,
+        "HDFS_BYTES_WRITTEN": 167347,
+        "HDFS_READ_OPS": 19,
+        "HDFS_LARGE_READ_OPS": 0,
+        "HDFS_WRITE_OPS": 4,
+        "HDFS_BYTES_READ_EC": 0
+      },
+      "org.apache.hadoop.mapreduce.JobCounter": {
+        "NUM_KILLED_MAPS": 1,
+        "TOTAL_LAUNCHED_MAPS": 3,
+        "TOTAL_LAUNCHED_REDUCES": 2,
+        "DATA_LOCAL_MAPS": 3,
+        "SLOTS_MILLIS_MAPS": 17000,
+        "SLOTS_MILLIS_REDUCES": 6406,
+        "MILLIS_MAPS": 8500,
+        "MILLIS_REDUCES": 3203,
+        "VCORES_MILLIS_MAPS": 8500,
+        "VCORES_MILLIS_REDUCES": 3203,
+        "MB_MILLIS_MAPS": 8704000,
+        "MB_MILLIS_REDUCES": 3279872
+      },
+      "org.apache.hadoop.mapreduce.TaskCounter": {
+        "MAP_INPUT_RECORDS": 2756102,
+        "MAP_OUTPUT_RECORDS": 22457,
+        "MAP_OUTPUT_BYTES": 462301,
+        "MAP_OUTPUT_MATERIALIZED_BYTES": 507251,
+        "SPLIT_RAW_BYTES": 411,
+        "COMBINE_INPUT_RECORDS": 0,
+        "COMBINE_OUTPUT_RECORDS": 0,
+        "REDUCE_INPUT_GROUPS": 17672,
+        "REDUCE_SHUFFLE_BYTES": 507251,
+        "REDUCE_INPUT_RECORDS": 22457,
+        "REDUCE_OUTPUT_RECORDS": 10757,
+        "SPILLED_RECORDS": 44914,
+        "SHUFFLED_MAPS": 6,
+        "FAILED_SHUFFLE": 0,
+        "MERGED_MAP_OUTPUTS": 6,
+        "GC_TIME_MILLIS": 155,
+        "CPU_MILLISECONDS": 0,
+        "PHYSICAL_MEMORY_BYTES": 0,
+        "VIRTUAL_MEMORY_BYTES": 0,
+        "COMMITTED_HEAP_BYTES": 1006632960
+      },
+      "Shuffle Errors": {
+        "BAD_ID": 0,
+        "CONNECTION": 0,
+        "IO_ERROR": 0,
+        "WRONG_LENGTH": 0,
+        "WRONG_MAP": 0,
+        "WRONG_REDUCE": 0
+      },
+      "clickstream.EventParser$Quality": {
+        "HEADER_ROWS": 1,
+        "INPUT_LINES": 2756102,
+        "VALID_ADDTOCART": 69332,
+        "VALID_EVENTS": 2756101,
+        "VALID_TRANSACTION": 22457,
+        "VALID_VIEW": 2664312
+      },
+      "clickstream.TransactionPairJob$BasketCounters": {
+        "BASKETS": 17672,
+        "BASKET_ITEM_ROWS": 22457,
+        "DUPLICATE_ITEM_ROWS": 134,
+        "MULTI_ITEM_BASKETS": 2643,
+        "PAIRS_EMITTED": 10757
+      },
+      "org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter": {
+        "BYTES_READ": 94246105
+      },
+      "org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter": {
+        "BYTES_WRITTEN": 167347
+      }
+    },
+    "job4_pair_frequency": {
+      "org.apache.hadoop.mapreduce.FileSystemCounter": {
+        "FILE_BYTES_READ": 235990,
+        "FILE_BYTES_WRITTEN": 1746634,
+        "FILE_READ_OPS": 0,
+        "FILE_LARGE_READ_OPS": 0,
+        "FILE_WRITE_OPS": 0,
+        "HDFS_BYTES_READ": 167693,
+        "HDFS_BYTES_WRITTEN": 150616,
+        "HDFS_READ_OPS": 16,
+        "HDFS_LARGE_READ_OPS": 0,
+        "HDFS_WRITE_OPS": 4,
+        "HDFS_BYTES_READ_EC": 0
+      },
+      "org.apache.hadoop.mapreduce.JobCounter": {
+        "TOTAL_LAUNCHED_MAPS": 2,
+        "TOTAL_LAUNCHED_REDUCES": 2,
+        "DATA_LOCAL_MAPS": 2,
+        "SLOTS_MILLIS_MAPS": 6966,
+        "SLOTS_MILLIS_REDUCES": 6868,
+        "MILLIS_MAPS": 3483,
+        "MILLIS_REDUCES": 3434,
+        "VCORES_MILLIS_MAPS": 3483,
+        "VCORES_MILLIS_REDUCES": 3434,
+        "MB_MILLIS_MAPS": 3566592,
+        "MB_MILLIS_REDUCES": 3516416
+      },
+      "org.apache.hadoop.mapreduce.TaskCounter": {
+        "MAP_INPUT_RECORDS": 10757,
+        "MAP_OUTPUT_RECORDS": 10757,
+        "MAP_OUTPUT_BYTES": 231889,
+        "MAP_OUTPUT_MATERIALIZED_BYTES": 236002,
+        "SPLIT_RAW_BYTES": 346,
+        "COMBINE_INPUT_RECORDS": 10757,
+        "COMBINE_OUTPUT_RECORDS": 10021,
+        "REDUCE_INPUT_GROUPS": 9688,
+        "REDUCE_SHUFFLE_BYTES": 236002,
+        "REDUCE_INPUT_RECORDS": 10021,
+        "REDUCE_OUTPUT_RECORDS": 9688,
+        "SPILLED_RECORDS": 20042,
+        "SHUFFLED_MAPS": 4,
+        "FAILED_SHUFFLE": 0,
+        "MERGED_MAP_OUTPUTS": 4,
+        "GC_TIME_MILLIS": 36,
+        "CPU_MILLISECONDS": 0,
+        "PHYSICAL_MEMORY_BYTES": 0,
+        "VIRTUAL_MEMORY_BYTES": 0,
+        "COMMITTED_HEAP_BYTES": 520093696
+      },
+      "Shuffle Errors": {
+        "BAD_ID": 0,
+        "CONNECTION": 0,
+        "IO_ERROR": 0,
+        "WRONG_LENGTH": 0,
+        "WRONG_MAP": 0,
+        "WRONG_REDUCE": 0
+      },
+      "clickstream.PairFrequencyJob$PairCounters": {
+        "DISTINCT_PAIRS": 9688,
+        "PAIR_RECORDS_READ": 10757
+      },
+      "org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter": {
+        "BYTES_READ": 167347
+      },
+      "org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter": {
+        "BYTES_WRITTEN": 150616
+      }
+    }
+  },
+  "hadoop_part_files": {
+    "job1_sessions": [
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job1_sessions/part-r-00000",
+        "bytes": 61766221,
+        "lines": 879301,
+        "sha256": "0a5ec867418774a0c59408aeea427dbf052de72de1521500bf6ec92598cba2ec"
+      },
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job1_sessions/part-r-00001",
+        "bytes": 61984569,
+        "lines": 882374,
+        "sha256": "098c612d05d0b407f0695be1634de69a8436438f53885de02643511c868bda21"
+      }
+    ],
+    "job2_metrics": [
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job2_metrics/part-r-00000",
+        "bytes": 8815,
+        "lines": 140,
+        "sha256": "e57f4e31287a61663b30532bdf0d13e38931c2574367d2b3f058e99e495ed05f"
+      }
+    ],
+    "job3_basket_pairs": [
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job3_basket_pairs/part-r-00000",
+        "bytes": 80180,
+        "lines": 5156,
+        "sha256": "a8619b485c162953008d79f8e88eaab707bcf8407856002d7c848a97a2ac1e5d"
+      },
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job3_basket_pairs/part-r-00001",
+        "bytes": 87167,
+        "lines": 5601,
+        "sha256": "19439074907b0e7e75520ab04753e1bf392790b3711a9c940165de9bd5ecca53"
+      }
+    ],
+    "job4_pair_counts": [
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job4_pair_counts/part-r-00000",
+        "bytes": 74163,
+        "lines": 4771,
+        "sha256": "fad64eb4c4b6971bf64d1ee6b87b6c3779e694434d946f1428804d4a7e7f29fa"
+      },
+      {
+        "file": "/user/vvsiscold/int312-clickstream/runs/20261225T110920Z/job4_pair_counts/part-r-00001",
+        "bytes": 76453,
+        "lines": 4917,
+        "sha256": "ae1a18c146f02710b2f54eae40500fc8d8b5c1965dbdc8cb1916189537da6f6b"
+      }
+    ]
+  },
+  "exported_files": {
+    "summary.csv": {
+      "sha256": "1808f8e9bec28b1ecb3bc5abef09cb997d91a2dccaa1ee5afaef3b244d905040",
+      "bytes": 2307
+    },
+    "daily_metrics.csv": {
+      "sha256": "a2754602596db1a68e4183d9116bc4d2b388718a359c16f233f1421d87b7f9cb",
+      "bytes": 9153
+    },
+    "product_affinity.csv": {
+      "sha256": "22013cbe5eb0d72a288b4891ef81080af5385858e05d899925c5b60d33813f63",
+      "bytes": 207682
+    }
+  }
+}

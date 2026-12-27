@@ -1,0 +1,34 @@
+  PASS  header skipped only at offset 0
+  PASS  header text elsewhere is a bad row
+  PASS  trailing empty transaction id kept
+  PASS  transaction id read
+  PASS  transaction without id is still a valid event
+  PASS  blank row
+  PASS  4 fields rejected
+  PASS  bad timestamp
+  PASS  unknown event
+  PASS  bad item id
+  PASS  exactly 30 min = same session
+  PASS  30 min + 1 ms = new session
+  PASS  expected exactly one session
+  PASS  ordered view->cart->purchase (unsorted input)
+  PASS  expected exactly one session
+  PASS  cart item 7, bought item 8 = unconverted, no funnel purchase
+  PASS  expected exactly one session
+  PASS  view and cart at same ms: order not inferred
+  PASS  expected exactly one session
+  PASS  cart and purchase at same ms: not converted
+  PASS  expected exactly one session
+  PASS  direct purchase counts as purchase but not funnel
+  PASS  expected exactly one session
+  PASS  repeat cart of one item counts once per session
+  PASS  expected exactly one session
+  PASS  cart, view, cart again, purchase = ordered
+  PASS  purchase in a later session does not convert the earlier cart
+  PASS  expected exactly one session
+  PASS  session crossing midnight keeps its start date
+  PASS  k=3 distinct items -> 3 pairs, duplicates ignored
+  PASS  pairs canonical a<b and sorted
+  PASS  one-item basket -> no pairs
+  PASS  k=31 -> 31*30/2 = 465 pairs
+LogicSelfTest: all checks passed
