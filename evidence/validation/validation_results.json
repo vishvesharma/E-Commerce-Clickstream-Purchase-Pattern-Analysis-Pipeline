@@ -1,0 +1,242 @@
+{
+  "run_id": "20261225T110920Z",
+  "passed": 47,
+  "total": 47,
+  "checks": [
+    {
+      "check": "Execution framework recorded as YARN",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 4 jobs SUCCEEDED with YARN application ids",
+      "passed": true,
+      "detail": "application_1798196380245_0003, application_1798196380245_0004, application_1798196380245_0005, application_1798196380245_0006"
+    },
+    {
+      "check": "Source CSV SHA-256 matches recorded fingerprint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Header schema is timestamp,visitorid,event,itemid,transactionid",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "HDFS input size equals local file size",
+      "passed": true,
+      "detail": "94237913"
+    },
+    {
+      "check": "Raw rows rejected by independent reader = 0",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "check": "VALID_EVENTS counter = independent row count",
+      "passed": true,
+      "detail": "2756101"
+    },
+    {
+      "check": "VALID_VIEW counter = independent view count",
+      "passed": true,
+      "detail": "2664312"
+    },
+    {
+      "check": "VALID_ADDTOCART counter = independent addtocart count",
+      "passed": true,
+      "detail": "69332"
+    },
+    {
+      "check": "VALID_TRANSACTION counter = independent transaction count",
+      "passed": true,
+      "detail": "22457"
+    },
+    {
+      "check": "Job 1 and Job 3 parsed identical valid rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SESSION_EVENTS counter = VALID_EVENTS (every event in exactly one session)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Hadoop session lines = independent session count",
+      "passed": true,
+      "detail": "1761675 lines, 0 expected sessions missing"
+    },
+    {
+      "check": "Every Hadoop session line identical to independent recomputation",
+      "passed": true,
+      "detail": "0 mismatches []"
+    },
+    {
+      "check": "TIED_TIMESTAMP_EVENTS counter = independent tie count",
+      "passed": true,
+      "detail": "3086"
+    },
+    {
+      "check": "Daily metrics identical to independent recomputation",
+      "passed": true,
+      "detail": "139 dates"
+    },
+    {
+      "check": "Overall summary identical to independent recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Sum of daily rows = overall total for every additive field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Event totals in summary = Job 1 counters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Job 2 read every Job 1 session record",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Funnel order: ordered v->c->p <= ordered v->c <= view sessions <= all sessions (every row)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Purchase and cart sessions <= total sessions (every row)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "converted + unconverted = carted item-sessions, all non-negative (every row)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Rates recomputed from summed counts, within 0-100 (N/A if denominator 0)",
+      "passed": true,
+      "detail": "ordered_view_to_cart_rate_pct=1.9389; ordered_cart_to_purchase_rate_pct=30.5476; ordered_view_to_purchase_rate_pct=0.5923; purchasing_session_rate_pct=0.8116; observed_cart_abandonment_rate_pct=72.5255"
+    },
+    {
+      "check": "Days with zero carted item-sessions identified (shown as N/A, not 0%)",
+      "passed": true,
+      "detail": "0 such days"
+    },
+    {
+      "check": "BASKETS counter = independent distinct (visitor, transaction) baskets",
+      "passed": true,
+      "detail": "17672"
+    },
+    {
+      "check": "MULTI_ITEM_BASKETS counter = independent count",
+      "passed": true,
+      "detail": "2643"
+    },
+    {
+      "check": "DUPLICATE_ITEM_ROWS counter = independent count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PAIRS_EMITTED = sum of k(k-1)/2 over baskets = Job 4 input records",
+      "passed": true,
+      "detail": "10757"
+    },
+    {
+      "check": "Job 3 output lines = PAIRS_EMITTED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Every exported pair count identical to independent recomputation",
+      "passed": true,
+      "detail": "9688 pairs"
+    },
+    {
+      "check": "No duplicate pair rows in export",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All pairs canonical (item_a < item_b), no self-pairs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All counts positive and <= number of multi-item baskets",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Sum of pair counts = PAIRS_EMITTED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "DISTINCT_PAIRS counter = exported rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Affinity ranking: count desc, then item ids asc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check A. Views only, no purchase (visitor 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check B. View -> cart -> purchase of the same item (visitor 264)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check C. Item carted, only a different item bought (visitor 11248)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check D. Gap > 30 minutes splits the visitor into sessions (visitor 6)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check E. Repeat cart of the same item counted once (visitor 539)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check F. Events with identical timestamps (visitor 745)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Spot check G. Purchase with no recorded view/cart in the session (visitor 419)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Basket spot check visitor 172 transaction 9725 (2 items, 1 pairs)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Basket spot check visitor 3465 transaction 11600 (3 items, 3 pairs)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Basket spot check visitor 4101 transaction 5362 (4 items, 6 pairs)",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
